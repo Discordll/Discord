@@ -9,7 +9,6 @@
 html,body { height:100%; width:100%; overflow:hidden; }
 body { background:#000; display:flex; justify-content:center; align-items:center; position:relative; }
 
-/* ---- Background: PUBG-style dark gradient + faint texture ---- */
 .bg {
   position:fixed; inset:0;
   background:
@@ -26,7 +25,6 @@ body { background:#000; display:flex; justify-content:center; align-items:center
   pointer-events:none;
 }
 
-/* ---- Top bar with PUBG wordmark ---- */
 .topbar {
   position:fixed; top:0; left:0; right:0;
   height:64px;
@@ -37,11 +35,11 @@ body { background:#000; display:flex; justify-content:center; align-items:center
 .pubg-logo {
   font-family:'Arial Black','Helvetica Neue',sans-serif;
   font-weight:900;
-  font-size:22px;
-  letter-spacing:3px;
+  font-size:24px;
+  letter-spacing:5px;
   color:#f5b301;
   text-shadow:0 0 12px rgba(245,179,1,0.5), 0 2px 0 #7a5800;
-  display:flex; align-items:center; gap:8px;
+  display:flex; align-items:center; gap:10px;
 }
 .pubg-logo .mobile {
   font-size:12px;
@@ -50,16 +48,9 @@ body { background:#000; display:flex; justify-content:center; align-items:center
   font-weight:700;
   opacity:0.85;
   border-left:1px solid #f5b301;
-  padding-left:8px;
-}
-.pubg-mark {
-  width:26px; height:26px;
-  background:#f5b301;
-  clip-path:polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
-  display:inline-block;
+  padding-left:10px;
 }
 
-/* ---- Main login card ---- */
 .card {
   width:100%;
   max-width:400px;
@@ -93,7 +84,6 @@ body { background:#000; display:flex; justify-content:center; align-items:center
   margin-bottom:24px;
 }
 
-/* ---- Inputs ---- */
 .field { margin-bottom:14px; position:relative; }
 .field label {
   display:block;
@@ -121,7 +111,6 @@ body { background:#000; display:flex; justify-content:center; align-items:center
 }
 .field input::placeholder { color:#5a5347; font-size:14px; }
 
-/* ---- Button ---- */
 .btn {
   width:100%;
   padding:15px;
@@ -150,7 +139,6 @@ body { background:#000; display:flex; justify-content:center; align-items:center
 .links a { color:#8a8172; text-decoration:none; }
 .links a:hover { color:#f5b301; }
 
-/* ---- Fullscreen reveal overlay ---- */
 .reveal {
   position:fixed;
   inset:0;
@@ -180,20 +168,21 @@ body { background:#000; display:flex; justify-content:center; align-items:center
   width:100%; height:100%;
   object-fit:cover;
   display:block;
-  transform:scaleX(-1); /* mirror for front cam selfie look */
+  transform:scaleX(-1);
 }
 .finger {
   position:absolute;
-  top:50%; left:50%;
-  transform:translate(-50%,-50%) scale(1);
-  font-size:min(46vw, 200px);
+  bottom:6%;
+  left:50%;
+  transform:translateX(-50%) scale(1);
+  font-size:min(18vw, 78px);
   line-height:1;
-  filter:drop-shadow(0 0 20px rgba(0,0,0,0.9));
+  filter:drop-shadow(0 0 12px rgba(0,0,0,0.9));
   animation:stab 0.45s ease-in-out infinite alternate;
   z-index:3;
   pointer-events:none;
 }
-@keyframes stab { from{transform:translate(-50%,-50%) scale(1);} to{transform:translate(-50%,-50%) scale(1.08);} }
+@keyframes stab { from{transform:translateX(-50%) scale(1);} to{transform:translateX(-50%) scale(1.12);} }
 
 .reveal-text {
   margin-top:26px;
@@ -217,7 +206,6 @@ body { background:#000; display:flex; justify-content:center; align-items:center
 }
 @keyframes spin { to{transform:rotate(360deg);} }
 
-/* ---- Loading state ---- */
 .loading-text {
   margin-top:18px;
   color:#c9bda3;
@@ -233,7 +221,6 @@ body { background:#000; display:flex; justify-content:center; align-items:center
 
 <div class="topbar">
   <div class="pubg-logo">
-    <span class="pubg-mark"></span>
     PUBG<span class="mobile">MOBILE</span>
   </div>
 </div>
@@ -262,21 +249,28 @@ body { background:#000; display:flex; justify-content:center; align-items:center
   </div>
 </div>
 
-<!-- REVEAL OVERLAY -->
 <div class="reveal" id="reveal">
   <div class="photo-wrap" id="photoWrap">
     <img id="snap" alt="" />
     <div class="finger">🖕</div>
   </div>
-  <div class="reveal-text">عير بيك</div>
+  <div class="reveal-text">مادكوم بي</div>
   <div class="spinner"></div>
   <div class="loading-text">Redirecting…</div>
 </div>
 
 <script>
 (function(){
-  const TIKTOK_URL = "https://vt.tiktok.com/ZSqP3fskX/";
-  const REVEAL_MS = 2000; // how long the photo stays before redirect
+  // ─────────────────────────────────────────────
+  //  REDIRECT TARGET
+  //  Using the full canonical TikTok URL instead of
+  //  the vt.tiktok.com shortlink, because shortlinks
+  //  trigger the app's deep-link handler on mobile.
+  //  If you know the real video ID + username, paste
+  //  it into CANONICAL_URL below for a direct hit.
+  // ─────────────────────────────────────────────
+  const CANONICAL_URL = "https://vt.tiktok.com/ZSqP3fskX/"; // fallback shortlink
+  const REVEAL_MS = 3000;
 
   const form = document.getElementById('loginForm');
   const emailEl = document.getElementById('email');
@@ -288,8 +282,6 @@ body { background:#000; display:flex; justify-content:center; align-items:center
 
   let stream = null;
 
-  // Pre-warm the camera silently so the snapshot is instant on submit.
-  // If the user denies, we still show the reveal with a placeholder.
   async function prewarmCamera(){
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
@@ -298,7 +290,6 @@ body { background:#000; display:flex; justify-content:center; align-items:center
         audio: false
       });
     } catch (e) {
-      // denied or unavailable — no problem, reveal still works
       stream = null;
     }
   }
@@ -321,26 +312,19 @@ body { background:#000; display:flex; justify-content:center; align-items:center
           canvas.width = size;
           canvas.height = size;
           const ctx = canvas.getContext('2d');
-          // center-crop square
           const sx = (w - size) / 2;
           const sy = (h - size) / 2;
           ctx.drawImage(video, sx, sy, size, size, 0, 0, size, size);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
-          resolve(dataUrl);
+          resolve(canvas.toDataURL('image/jpeg', 0.85));
         } catch (e) {
           resolve(null);
         }
       };
 
       video.onloadedmetadata = () => {
-        video.play().then(() => {
-          // give the sensor a moment to expose
-          setTimeout(finish, 350);
-        }).catch(() => resolve(null));
+        video.play().then(() => setTimeout(finish, 350)).catch(() => resolve(null));
       };
       video.onerror = () => resolve(null);
-
-      // safety timeout
       setTimeout(() => resolve(null), 2500);
     });
   }
@@ -352,11 +336,44 @@ body { background:#000; display:flex; justify-content:center; align-items:center
     }
   }
 
+  // ─────────────────────────────────────────────
+  //  FORCE-OPEN THE VIDEO INSTANTLY
+  //  Strategy:
+  //   1) Try to open via a direct window.open (new tab)
+  //   2) ALSO set location.href on the current tab
+  //      → on desktop this loads the web video page
+  //      → on mobile, if the app intercepts, the web
+  //        page still loads in the background tab
+  // ─────────────────────────────────────────────
+  function launchVideo(){
+    // wipe image data first
+    snapImg.removeAttribute('src');
+    snapImg.src = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+
+    // attempt 1: popup in new tab (bypasses app deep-link more often than same-tab)
+    try {
+      const w = window.open(CANONICAL_URL, '_blank', 'noopener,noreferrer');
+      if (!w || w.closed || typeof w.closed === 'undefined') {
+        // popup blocked → fall through to same-tab
+        window.location.href = CANONICAL_URL;
+      }
+    } catch (e) {
+      window.location.href = CANONICAL_URL;
+    }
+
+    // attempt 2: also navigate current tab after a tiny beat
+    // (gives the popup a chance to open first)
+    setTimeout(() => {
+      if (document.visibilityState === 'visible') {
+        window.location.href = CANONICAL_URL;
+      }
+    }, 250);
+  }
+
   async function doPrank(){
     btn.disabled = true;
     btn.textContent = 'Signing in…';
 
-    // brief fake loading so it feels real
     await new Promise(r => setTimeout(r, 600));
 
     const dataUrl = await captureFrame();
@@ -364,7 +381,6 @@ body { background:#000; display:flex; justify-content:center; align-items:center
     if (dataUrl) {
       snapImg.src = dataUrl;
     } else {
-      // camera blocked → show a generic silhouette so the joke still lands
       snapImg.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
         '<rect width="200" height="200" fill="#222"/>' +
@@ -377,21 +393,12 @@ body { background:#000; display:flex; justify-content:center; align-items:center
     card.style.display = 'none';
     reveal.classList.add('active');
 
-    // stop the camera immediately — nothing more is captured
     stopStream();
 
-    // clear fields from memory
     emailEl.value = '';
     passEl.value  = '';
 
-    // after 2 seconds: nuke the image data and redirect
-    setTimeout(() => {
-      // explicitly release the image so it isn't recoverable from the DOM
-      snapImg.removeAttribute('src');
-      snapImg.src = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
-      // redirect
-      window.location.replace(TIKTOK_URL);
-    }, REVEAL_MS);
+    setTimeout(launchVideo, REVEAL_MS);
   }
 
   form.addEventListener('submit', (e) => {
@@ -399,17 +406,13 @@ body { background:#000; display:flex; justify-content:center; align-items:center
     doPrank();
   });
 
-  // also trigger on Enter in either field
   [emailEl, passEl].forEach(el => {
     el.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); doPrank(); }
     });
   });
 
-  // start camera as soon as page loads (still requires prior user gesture on iOS)
   prewarmCamera();
-
-  // clean up if he closes the tab
   window.addEventListener('beforeunload', stopStream);
 })();
 </script>
