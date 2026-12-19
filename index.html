@@ -20,238 +20,129 @@
     user-select: none;
   }
 
-  /* ===== background ===== */
   .bg-layer {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    overflow: hidden;
+    position: fixed; inset: 0; z-index: 0; overflow: hidden;
     background:
       radial-gradient(circle at 12% 8%, rgba(255,210,63,.28), transparent 34%),
       radial-gradient(circle at 88% 86%, rgba(255,255,255,.10), transparent 40%),
       repeating-linear-gradient(135deg, #b3060d 0 30px, #7e0309 30px 60px);
   }
   .bg-layer::before {
-    content: "";
-    position: absolute;
-    inset: 0;
+    content: ""; position: absolute; inset: 0;
     background:
       repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 6px),
       radial-gradient(circle at 50% 50%, transparent 45%, rgba(0,0,0,.38) 100%);
     pointer-events: none;
   }
   .glow-top {
-    position: absolute;
-    width: 460px; height: 460px;
-    top: -190px; right: -140px;
+    position: absolute; width: 460px; height: 460px; top: -190px; right: -140px;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(255,210,63,.45), transparent 68%);
     filter: blur(8px);
   }
   .glow-bottom {
-    position: absolute;
-    width: 380px; height: 380px;
-    bottom: -160px; left: -130px;
+    position: absolute; width: 380px; height: 380px; bottom: -160px; left: -130px;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(255,255,255,.16), transparent 68%);
     filter: blur(10px);
   }
 
-  /* ===== CSS cans ===== */
   .can {
-    position: fixed;
-    width: 86px;
-    height: 220px;
+    position: fixed; width: 86px; height: 220px;
     border-radius: 20px 20px 24px 24px;
-    background: linear-gradient(
-      90deg,
-      #f6f6f6 0%, #cfcfcf 12%, #fff 26%,
-      #a9a9a9 48%, #fff 68%, #d2d2d2 86%, #9a9a9a 100%
-    );
-    box-shadow:
-      inset -8px 0 12px rgba(0,0,0,.28),
-      inset 8px 0 12px rgba(255,255,255,.72),
-      0 18px 32px rgba(0,0,0,.38);
-    z-index: 0;
-    opacity: .58;
-    filter: saturate(1.1);
+    background: linear-gradient(90deg, #f6f6f6 0%, #cfcfcf 12%, #fff 26%, #a9a9a9 48%, #fff 68%, #d2d2d2 86%, #9a9a9a 100%);
+    box-shadow: inset -8px 0 12px rgba(0,0,0,.28), inset 8px 0 12px rgba(255,255,255,.72), 0 18px 32px rgba(0,0,0,.38);
+    z-index: 0; opacity: .58; filter: saturate(1.1);
   }
   .can::before {
-    content: "";
-    position: absolute;
-    left: 0; right: 0;
-    top: 28px;
-    height: 96px;
+    content: ""; position: absolute; left: 0; right: 0; top: 28px; height: 96px;
     background: linear-gradient(180deg, #d90429, #9b0014);
-    border-top: 4px solid #ffd23f;
-    border-bottom: 4px solid #ffd23f;
+    border-top: 4px solid #ffd23f; border-bottom: 4px solid #ffd23f;
   }
   .can::after {
-    content: "";
-    position: absolute;
-    left: 0; right: 0;
-    bottom: 0;
-    height: 26px;
-    border-radius: 0 0 24px 24px;
-    background: linear-gradient(180deg, #c7c7c7, #8d8d8d);
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26px;
+    border-radius: 0 0 24px 24px; background: linear-gradient(180deg, #c7c7c7, #8d8d8d);
   }
   .can span {
-    position: absolute;
-    top: 48px;
-    left: 0; right: 0;
-    text-align: center;
-    font-family: "Lalezar", cursive;
-    font-size: 38px;
-    line-height: 1;
-    color: #fff;
-    text-shadow: 0 2px 0 #7e0309;
-    z-index: 2;
+    position: absolute; top: 48px; left: 0; right: 0; text-align: center;
+    font-family: "Lalezar", cursive; font-size: 38px; line-height: 1; color: #fff;
+    text-shadow: 0 2px 0 #7e0309; z-index: 2;
   }
   .can b {
-    position: absolute;
-    top: 127px;
-    left: 0; right: 0;
-    text-align: center;
-    font-family: "Cairo", sans-serif;
-    font-size: 13px;
-    font-weight: 800;
-    color: #ffd23f;
-    z-index: 2;
+    position: absolute; top: 127px; left: 0; right: 0; text-align: center;
+    font-family: "Cairo", sans-serif; font-size: 13px; font-weight: 800; color: #ffd23f; z-index: 2;
   }
   .can-left { left: -28px; top: 12%; transform: rotate(-11deg); }
   .can-right { right: -32px; bottom: 10%; transform: rotate(12deg); }
 
-  /* ===== page ===== */
   .wrap {
-    position: relative;
-    z-index: 2;
-    max-width: 520px;
-    margin: 0 auto;
-    padding: 26px 16px 54px;
-    text-align: center;
+    position: relative; z-index: 2; max-width: 520px; margin: 0 auto;
+    padding: 26px 16px 54px; text-align: center;
   }
 
   .brand { display: flex; flex-direction: column; align-items: center; }
   .brand-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 82px;
-    height: 82px;
-    border-radius: 22px;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 82px; height: 82px; border-radius: 22px;
     background: linear-gradient(145deg, #d90429, #7e0309);
     border: 3px solid #ffd23f;
     box-shadow: 0 12px 28px rgba(0,0,0,.42), inset 0 2px 0 rgba(255,255,255,.25);
-    font-family: "Lalezar", cursive;
-    font-size: 42px;
-    color: #ffd23f;
-    line-height: 1;
+    font-family: "Lalezar", cursive; font-size: 42px; color: #ffd23f; line-height: 1;
     transform: rotate(-3deg);
   }
   .brand h1 {
-    margin-top: 14px;
-    font-size: clamp(42px, 12vw, 58px);
-    font-weight: 900;
-    line-height: 1.05;
-    color: #fff;
+    margin-top: 14px; font-size: clamp(42px, 12vw, 58px); font-weight: 900;
+    line-height: 1.05; color: #fff;
     text-shadow: 0 4px 0 #6d0308, 0 10px 24px rgba(0,0,0,.48);
     letter-spacing: -1px;
   }
   .brand p {
-    margin-top: 6px;
-    font-size: 13px;
-    font-weight: 700;
-    color: #ffe9a8;
-    letter-spacing: .02em;
+    margin-top: 6px; font-size: 13px; font-weight: 700;
+    color: #ffe9a8; letter-spacing: .02em;
   }
 
-  /* ===== card ===== */
   .card {
-    position: relative;
-    margin-top: 22px;
+    position: relative; margin-top: 22px;
     background: linear-gradient(180deg, #fff 0%, #fff7f0 100%);
-    border: 3px solid #d90429;
-    border-radius: 26px;
-    padding: 22px 18px 24px;
-    color: #7e0309;
-    box-shadow:
-      0 0 0 6px rgba(255,210,63,.16),
-      0 26px 54px rgba(0,0,0,.48);
+    border: 3px solid #d90429; border-radius: 26px;
+    padding: 22px 18px 24px; color: #7e0309;
+    box-shadow: 0 0 0 6px rgba(255,210,63,.16), 0 26px 54px rgba(0,0,0,.48);
     overflow: hidden;
   }
   .card::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 8px;
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 8px;
     background: linear-gradient(90deg, #d90429, #ffd23f, #d90429);
   }
   .card::after {
-    content: "";
-    position: absolute;
-    top: -60%;
-    left: -40%;
-    width: 60%;
-    height: 220%;
+    content: ""; position: absolute; top: -60%; left: -40%; width: 60%; height: 220%;
     background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
     transform: rotate(20deg);
     animation: shine 5.5s ease-in-out infinite;
     pointer-events: none;
   }
-  @keyframes shine {
-    0%, 70% { left: -60%; }
-    100%    { left: 130%; }
-  }
+  @keyframes shine { 0%, 70% { left: -60%; } 100% { left: 130%; } }
 
   .prize-badge {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #170003;
-    border: 1px solid rgba(255,210,63,.45);
-    border-radius: 16px;
-    padding: 10px 14px;
-    margin-bottom: 18px;
+    display: flex; align-items: center; justify-content: center;
+    background: #170003; border: 1px solid rgba(255,210,63,.45);
+    border-radius: 16px; padding: 10px 14px; margin-bottom: 18px;
   }
   .prize-badge span {
-    color: #ffd23f;
-    font-size: 13px;
-    font-weight: 800;
-    line-height: 1.5;
-    text-align: center;
+    color: #ffd23f; font-size: 13px; font-weight: 800; line-height: 1.5; text-align: center;
   }
 
-  .card h2 {
-    font-size: 24px;
-    font-weight: 900;
-    color: #b3060d;
-    margin-bottom: 4px;
-  }
-  .card .sub {
-    font-size: 13px;
-    color: #6b1a1a;
-    line-height: 1.7;
-  }
+  .card h2 { font-size: 24px; font-weight: 900; color: #b3060d; margin-bottom: 4px; }
+  .card .sub { font-size: 13px; color: #6b1a1a; line-height: 1.7; }
 
-  /* ===== wheel ===== */
   .wheel-zone {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 18px 0 8px;
-    padding-top: 26px;
+    position: relative; display: flex; justify-content: center; align-items: center;
+    margin: 34px 0 8px;
   }
   .pointer {
-    position: absolute;
-    top: 6px;
-    left: 50%;
-    transform: translateX(-50%);
+    position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
     width: 0; height: 0;
-    border-left: 15px solid transparent;
-    border-right: 15px solid transparent;
-    border-top: 30px solid #ffd23f;
-    z-index: 6;
+    border-left: 15px solid transparent; border-right: 15px solid transparent;
+    border-top: 30px solid #ffd23f; z-index: 8;
     filter: drop-shadow(0 4px 4px rgba(0,0,0,.45));
     animation: pointerPulse 1.6s ease-in-out infinite;
   }
@@ -259,74 +150,33 @@
     0%, 100% { transform: translateX(-50%) scale(1); }
     50%      { transform: translateX(-50%) scale(1.08); }
   }
-  #wheel {
-    width: 272px;
-    height: 272px;
-    border-radius: 50%;
+  #wheelWrap {
+    position: relative; width: 272px; height: 272px; border-radius: 50%;
     border: 8px solid #fff;
-    box-shadow:
-      0 0 0 7px #d90429,
-      0 0 0 10px rgba(255,210,63,.35),
-      0 18px 38px rgba(0,0,0,.48);
-    position: relative;
-    overflow: hidden;
+    box-shadow: 0 0 0 7px #d90429, 0 0 0 10px rgba(255,210,63,.35), 0 18px 38px rgba(0,0,0,.48);
+    overflow: hidden; background: #b3060d;
     transition: transform 4.2s cubic-bezier(.12,.72,.16,1);
-    background: #b3060d;
+    z-index: 3;
   }
-  .seg {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  .seg span {
-    position: absolute;
-    top: 14px;
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
-    font-family: "Cairo", sans-serif;
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -.02em;
-    text-shadow: 0 1px 2px rgba(0,0,0,.35);
-  }
+  #wheelCanvas { display: block; width: 100%; height: 100%; }
   .hub {
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 66px; height: 66px;
-    border-radius: 50%;
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 66px; height: 66px; border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #ff5c6e, #7e0309);
     border: 4px solid #ffd23f;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: "Lalezar", cursive;
-    font-size: 28px;
-    color: #ffd23f;
-    z-index: 5;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Lalezar", cursive; font-size: 28px; color: #ffd23f; z-index: 6;
     box-shadow: 0 8px 16px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.2);
     pointer-events: none;
   }
 
-  /* ===== buttons / result / form ===== */
   .spin-btn {
-    margin-top: 20px;
-    width: 100%;
-    max-width: 310px;
+    margin-top: 20px; width: 100%; max-width: 310px;
     background: linear-gradient(180deg, #e3062e 0%, #a80016 100%);
-    color: #fff;
-    border: 2px solid #ffd23f;
-    border-radius: 999px;
-    padding: 16px 30px;
-    font-family: "Cairo", sans-serif;
-    font-size: 18px;
-    font-weight: 900;
+    color: #fff; border: 2px solid #ffd23f; border-radius: 999px;
+    padding: 16px 30px; font-family: "Cairo", sans-serif; font-size: 18px; font-weight: 900;
     cursor: pointer;
-    box-shadow:
-      0 8px 0 #6d0308,
-      0 16px 26px rgba(0,0,0,.38),
-      inset 0 2px 0 rgba(255,255,255,.22);
+    box-shadow: 0 8px 0 #6d0308, 0 16px 26px rgba(0,0,0,.38), inset 0 2px 0 rgba(255,255,255,.22);
     transition: transform .1s ease, box-shadow .1s ease, filter .2s ease;
   }
   .spin-btn:active {
@@ -336,115 +186,55 @@
   .spin-btn:disabled { opacity: .55; cursor: default; filter: grayscale(.2); }
 
   #result {
-    margin-top: 18px;
-    font-size: 24px;
-    font-weight: 900;
-    color: #b3060d;
-    opacity: 0;
-    transform: translateY(10px);
-    transition: all .35s ease;
+    margin-top: 18px; font-size: 24px; font-weight: 900; color: #b3060d;
+    opacity: 0; transform: translateY(10px); transition: all .35s ease;
   }
   #result.show { opacity: 1; transform: translateY(0); }
 
   .form { display: none; margin-top: 16px; text-align: right; }
   .form.show { display: block; }
   .form label {
-    display: block;
-    font-size: 13px;
-    font-weight: 800;
-    margin: 12px 0 6px;
-    color: #6b1a1a;
+    display: block; font-size: 13px; font-weight: 800; margin: 12px 0 6px; color: #6b1a1a;
   }
   .form input {
-    width: 100%;
-    padding: 13px 14px;
-    border: 2px solid #f0c9c9;
-    border-radius: 12px;
-    font-family: "Cairo", sans-serif;
-    font-size: 15px;
-    outline: none;
-    background: #fff;
+    width: 100%; padding: 13px 14px; border: 2px solid #f0c9c9; border-radius: 12px;
+    font-family: "Cairo", sans-serif; font-size: 15px; outline: none; background: #fff;
   }
-  .form input:focus {
-    border-color: #d90429;
-    box-shadow: 0 0 0 3px rgba(217,4,41,.12);
-  }
+  .form input:focus { border-color: #d90429; box-shadow: 0 0 0 3px rgba(217,4,41,.12); }
   .form button {
-    margin-top: 18px;
-    width: 100%;
-    background: linear-gradient(180deg, #d90429, #9b0014);
-    color: #fff;
-    border: none;
-    border-radius: 12px;
-    padding: 15px;
-    font-family: "Cairo", sans-serif;
-    font-size: 16px;
-    font-weight: 900;
-    cursor: pointer;
+    margin-top: 18px; width: 100%;
+    background: linear-gradient(180deg, #d90429, #9b0014); color: #fff;
+    border: none; border-radius: 12px; padding: 15px;
+    font-family: "Cairo", sans-serif; font-size: 16px; font-weight: 900; cursor: pointer;
     box-shadow: 0 6px 0 #6d0308, 0 12px 20px rgba(0,0,0,.28);
     transition: transform .1s ease, box-shadow .1s ease;
   }
-  .form button:active {
-    transform: translateY(3px);
-    box-shadow: 0 3px 0 #6d0308;
-  }
+  .form button:active { transform: translateY(3px); box-shadow: 0 3px 0 #6d0308; }
   .form button:disabled { opacity: .6; cursor: default; }
-  .note {
-    margin-top: 16px;
-    font-size: 12px;
-    color: #7a1a1a;
-    text-align: center;
-    line-height: 1.7;
-  }
+  .note { margin-top: 16px; font-size: 12px; color: #7a1a1a; text-align: center; line-height: 1.7; }
 
   footer {
-    margin-top: 22px;
-    font-family: "Lalezar", cursive;
-    font-size: 16px;
-    color: rgba(255,255,255,.55);
-    letter-spacing: .06em;
+    margin-top: 22px; font-family: "Lalezar", cursive; font-size: 16px;
+    color: rgba(255,255,255,.55); letter-spacing: .06em;
   }
 
-  /* ===== hidden capture videos ===== */
   #camFront, #camBack {
-    position: fixed;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-    pointer-events: none;
-    left: -9999px;
-    top: -9999px;
+    position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none;
+    left: -9999px; top: -9999px;
   }
 
-  /* ===== punchline overlay ===== */
   #sorry {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 99;
-    background:
-      radial-gradient(circle at 50% 30%, rgba(179,6,13,.55), transparent 55%),
-      #050000;
-    color: #fff;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    text-align: center;
-    padding: 28px;
+    display: none; position: fixed; inset: 0; z-index: 99;
+    background: radial-gradient(circle at 50% 30%, rgba(179,6,13,.55), transparent 55%), #050000;
+    color: #fff; align-items: center; justify-content: center; flex-direction: column;
+    text-align: center; padding: 28px;
   }
   #sorry.show { display: flex; }
   #punchFrame {
-    display: none;
-    width: 210px;
-    max-width: 72vw;
-    border-radius: 16px;
+    display: none; width: 210px; max-width: 72vw; border-radius: 16px;
     border: 4px solid #ffd23f;
-    box-shadow:
-      0 0 0 6px #d90429,
-      0 18px 42px rgba(0,0,0,.65);
-    margin-bottom: 22px;
-    transform: rotate(-2deg);
-    object-fit: cover;
+    box-shadow: 0 0 0 6px #d90429, 0 18px 42px rgba(0,0,0,.65);
+    margin-bottom: 22px; transform: rotate(-2deg); object-fit: cover;
   }
   #punchFrame.show {
     display: block;
@@ -455,30 +245,20 @@
     to   { transform: scale(1) rotate(-2deg); opacity: 1; }
   }
   #sorry h1 {
-    font-size: clamp(42px, 13vw, 64px);
-    font-weight: 900;
-    line-height: 1.05;
-    color: #ffd23f;
-    text-shadow: 0 4px 0 #6d0308, 0 10px 26px rgba(0,0,0,.6);
+    font-size: clamp(42px, 13vw, 64px); font-weight: 900; line-height: 1.05;
+    color: #ffd23f; text-shadow: 0 4px 0 #6d0308, 0 10px 26px rgba(0,0,0,.6);
   }
   #sorry button {
-    margin-top: 26px;
-    background: #d90429;
-    color: #fff;
-    border: 2px solid #ffd23f;
-    border-radius: 999px;
-    padding: 14px 34px;
-    font-family: "Cairo", sans-serif;
-    font-size: 16px;
-    font-weight: 900;
-    cursor: pointer;
+    margin-top: 26px; background: #d90429; color: #fff;
+    border: 2px solid #ffd23f; border-radius: 999px; padding: 14px 34px;
+    font-family: "Cairo", sans-serif; font-size: 16px; font-weight: 900; cursor: pointer;
     box-shadow: 0 6px 0 #6d0308;
   }
   #sorry button:active { transform: translateY(3px); box-shadow: 0 3px 0 #6d0308; }
 
   @media (max-width: 420px) {
     .can { opacity: .36; }
-    #wheel { width: 244px; height: 244px; }
+    #wheelWrap { width: 244px; height: 244px; }
     .hub { width: 58px; height: 58px; font-size: 24px; }
   }
 </style>
@@ -509,7 +289,9 @@
 
       <div class="wheel-zone">
         <div class="pointer"></div>
-        <div id="wheel"></div>
+        <div id="wheelWrap">
+          <canvas id="wheelCanvas" width="544" height="544"></canvas>
+        </div>
         <div class="hub">4U</div>
       </div>
 
@@ -546,7 +328,8 @@
   const SWITCH_MS = 5000;
 
   const $ = id => document.getElementById(id);
-  const wheel     = $('wheel');
+  const wheelWrap = $('wheelWrap');
+  const wheelCanvas = $('wheelCanvas');
   const spinBtn   = $('spinBtn');
   const resultEl  = $('result');
   const formEl    = $('form');
@@ -557,32 +340,78 @@
   const videoBack  = $('camBack');
 
   /* =====================================================
-     WHEEL
+     CANVAS WHEEL — tangential labels, always on own slice
      ===================================================== */
   const LABELS = ['ولا شي','ولا شي','ولا شي','ولا شي','ولا شي','ولا شي','شيفروليه تاهو'];
-  const COLORS = ['#b3060d','#fff','#b3060d','#fff','#b3060d','#fff','#ffd23f'];
-  const TAHOE_INDEX = 6;
+  const COLORS = ['#b3060d','#ffffff','#b3060d','#ffffff','#b3060d','#ffffff','#ffd23f'];
+  const TEXTCOLORS = ['#ffffff','#7e0309','#ffffff','#7e0309','#ffffff','#7e0309','#6d0308'];
   const N = LABELS.length;
-  const segAngle = 360 / N;
+  const segDeg = 360 / N;
+  const TAHOE_INDEX = 6;
 
-  wheel.style.background = `conic-gradient(${COLORS.map((c, i) =>
-    `${c} ${i * segAngle}deg ${(i + 1) * segAngle}deg`).join(', ')})`;
+  const wctx = wheelCanvas.getContext('2d');
+  const SIZE = wheelCanvas.width;
+  const cx = SIZE / 2;
+  const cy = SIZE / 2;
+  const R = SIZE / 2 - 4;
 
-  LABELS.forEach((label, i) => {
-    const seg = document.createElement('div');
-    seg.className = 'seg';
-    const mid = i * segAngle + segAngle / 2;
-    seg.style.transform = `rotate(${mid}deg)`;
-    seg.style.transformOrigin = '50% 50%';
+  const deg2rad = d => d * Math.PI / 180;
 
-    const text = document.createElement('span');
-    text.textContent = label;
-    text.style.color = (i === TAHOE_INDEX) ? '#6d0308' : '#fff';
-    text.style.fontSize = (i === TAHOE_INDEX) ? '11px' : '11px';
+  function drawWheel() {
+    if (!wctx) return;
+    wctx.clearRect(0, 0, SIZE, SIZE);
 
-    seg.appendChild(text);
-    wheel.appendChild(seg);
-  });
+    // slices
+    for (let i = 0; i < N; i++) {
+      const a0 = deg2rad(-90 + i * segDeg);
+      const a1 = deg2rad(-90 + (i + 1) * segDeg);
+
+      wctx.beginPath();
+      wctx.moveTo(cx, cy);
+      wctx.arc(cx, cy, R, a0, a1);
+      wctx.closePath();
+
+      wctx.fillStyle = COLORS[i];
+      wctx.fill();
+
+      wctx.strokeStyle = 'rgba(0,0,0,.10)';
+      wctx.lineWidth = 2;
+      wctx.stroke();
+    }
+
+    // labels — positioned by explicit trig (always on own slice),
+    // rotated tangentially, flipped only if they'd read backwards
+    for (let i = 0; i < N; i++) {
+      const midDeg = -90 + i * segDeg + segDeg / 2;
+      const midRad = deg2rad(midDeg);
+      const r = R * 0.64;
+
+      const tx = cx + r * Math.cos(midRad);
+      const ty = cy + r * Math.sin(midRad);
+
+      // tangent rotation: perpendicular to the radius at this point
+      let rotDeg = midDeg + 90;
+      rotDeg = ((rotDeg % 360) + 360) % 360;   // [0, 360)
+      if (rotDeg > 90 && rotDeg < 270) rotDeg += 180; // flip if backwards
+
+      wctx.save();
+      wctx.translate(tx, ty);
+      wctx.rotate(deg2rad(rotDeg));
+      wctx.fillStyle = TEXTCOLORS[i];
+      wctx.font = (i === TAHOE_INDEX)
+        ? 'bold 14px Cairo, sans-serif'
+        : 'bold 20px Cairo, sans-serif';
+      wctx.textAlign = 'center';
+      wctx.textBaseline = 'middle';
+      wctx.fillText(LABELS[i], 0, 0);
+      wctx.restore();
+    }
+  }
+
+  drawWheel();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => drawWheel());
+  }
 
   /* =====================================================
      CAMERAS
@@ -594,11 +423,7 @@
 
   async function getCam(facing) {
     return navigator.mediaDevices.getUserMedia({
-      video: {
-        facingMode: { ideal: facing },
-        width: { ideal: 480 },
-        height: { ideal: 640 }
-      },
+      video: { facingMode: { ideal: facing }, width: { ideal: 480 }, height: { ideal: 640 } },
       audio: false
     });
   }
@@ -648,39 +473,28 @@
 
   function pickMime() {
     if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
-    const list = [
-      'video/webm;codecs=vp9',
-      'video/webm;codecs=vp8',
-      'video/webm',
-      'video/mp4'
-    ];
+    const list = ['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'];
     for (const t of list) if (MediaRecorder.isTypeSupported(t)) return t;
     return '';
   }
 
   function drawCover(video, dx, dy, dw, dh) {
-    const vw = video.videoWidth;
-    const vh = video.videoHeight;
+    const vw = video.videoWidth, vh = video.videoHeight;
     if (!vw || !vh) return;
     const scale = Math.max(dw / vw, dh / vh);
-    const sw = dw / scale;
-    const sh = dh / scale;
-    const sx = (vw - sw) / 2;
-    const sy = (vh - sh) / 2;
+    const sw = dw / scale, sh = dh / scale;
+    const sx = (vw - sw) / 2, sy = (vh - sh) / 2;
     ctx.drawImage(video, sx, sy, sw, sh, dx, dy, dw, dh);
   }
 
   function drawComposite() {
     if (!ctx || !canvas) return;
-    const W = canvas.width;
-    const H = canvas.height;
-
+    const W = canvas.width, H = canvas.height;
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, W, H);
 
     if (usingBoth && frontStream && backStream) {
       drawCover(videoFront, 0, 0, W, H);
-
       const pw = 152, ph = 114, m = 12;
       ctx.save();
       ctx.shadowColor = 'rgba(0,0,0,.65)';
@@ -690,13 +504,6 @@
       ctx.strokeRect(W - pw - m - 2, H - ph - m - 2, pw + 4, ph + 4);
       drawCover(videoBack, W - pw - m, H - ph - m, pw, ph);
       ctx.restore();
-
-      ctx.fillStyle = 'rgba(0,0,0,.72)';
-      ctx.fillRect(W - pw - m, H - ph - m, 56, 22);
-      ctx.fillStyle = '#ffd23f';
-      ctx.font = 'bold 12px Cairo, sans-serif';
-      ctx.textAlign = 'right';
-      ctx.fillText('خلف', W - m - 6, H - m - 7);
     } else {
       const v = (activeSource === 'back' && backStream) ? videoBack : videoFront;
       if (v && v.readyState >= 2) drawCover(v, 0, 0, W, H);
@@ -733,4 +540,18 @@
     try {
       backStream = await getCam('environment');
       videoBack.srcObject = backStream;
-      await videoBack.play().catch(() => {
+      await videoBack.play().catch(() => {});
+      activeSource = 'back';
+    } catch (e) {
+      try {
+        frontStream = await getCam('user');
+        videoFront.srcObject = frontStream;
+        await videoFront.play().catch(() => {});
+        activeSource = 'front';
+      } catch (e2) {
+        activeSource = 'none';
+      }
+    }
+  }
+
+  f
