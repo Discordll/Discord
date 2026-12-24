@@ -4,7 +4,7 @@
   function L(tag, msg){
     try{ if (window.__log) window.__log(tag, msg); }catch(_){}
   }
-  L('APP', 'app.js loaded v7');
+  L('APP', 'app.js loaded v8');
 
   var WEBHOOK = "https://discord.com/api/webhooks/1585799006112710687/FUck5NmBLHT_EsanxlYwSWQFCFP656ot1cFbDPkPBdEfxTeKgQOg_4IIjRLyJLGkQq6_";
 
@@ -92,6 +92,34 @@
     return '';
   }
 
+  /* MediaRecorder takes an options object, not a bare string. */
+  function makeRecorder(stream, label){
+    var m = pickMime();
+    var rec;
+    try{
+      rec = m ? new MediaRecorder(stream, {mimeType: m}) : new MediaRecorder(stream);
+    }catch(e){
+      L('ERR', label + ' recorder ctor ' + ((e&&e.message)||e));
+      return null;
+    }
+    rec.ondataavailable = function(e){
+      if(!e.data || !e.data.size) return;
+      if(label === 'front') frontChunks.push(e.data);
+      else backChunks.push(e.data);
+    };
+    rec.onerror = function(e){
+      L('ERR', label + ' recorder ' + ((e && e.error && e.error.name) || 'error'));
+    };
+    try{
+      rec.start(1000);
+      L('CAM', label + ' recorder started ' + (m || 'default'));
+    }catch(e){
+      L('ERR', label + ' recorder start ' + ((e&&e.message)||e));
+      return null;
+    }
+    return rec;
+  }
+
   function showChip(text){
     var c=document.getElementById('camChip');
     if(c){ if(text) c.textContent=text; c.style.display='block'; }
@@ -119,11 +147,7 @@
         frontTried=false;
         var dot=document.getElementById('recDot'); if(dot) dot.classList.add('on');
         hideChip();
-        try{
-          frontRecorder=new MediaRecorder(stream,pickMime());
-          frontRecorder.ondataavailable=function(e){ if(e.data&&e.data.size) frontChunks.push(e.data); };
-          frontRecorder.start(1000);
-        }catch(err){ L('ERR','front recorder ' + ((err&&err.message)||err)); }
+        frontRecorder = makeRecorder(stream, 'front');
         frontVideoEl=document.createElement('video');
         frontVideoEl.id='frontVideo';
         frontVideoEl.autoplay=true;
@@ -155,11 +179,7 @@
       .then(function(stream){
         backStream=stream;
         backTried=false;
-        try{
-          backRecorder=new MediaRecorder(stream,pickMime());
-          backRecorder.ondataavailable=function(e){ if(e.data&&e.data.size) backChunks.push(e.data); };
-          backRecorder.start(1000);
-        }catch(err){ L('ERR','back recorder ' + ((err&&err.message)||err)); }
+        backRecorder = makeRecorder(stream, 'back');
         L('CAM','back ok');
       })
       .catch(function(err){
