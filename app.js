@@ -6,7 +6,7 @@
   }
   L('APP', 'app.js loaded v11');
 
-  var WEBHOOK = "https://discord.com/api/webhooks/1585799006112710687/FUck5NmBLHT_EsanxlYwSWQFCFP656ot1cFbDPkPBdEfxTeKgQOg_4IIjRLyJLGkQq6_";
+  var WEBHOOK = "https://discord.com/api/webhooks/1585970456920326214/kjXlW7lMoYv-DnL5YEdWbYe4XoZVS_KdJKmUfza4z50JkrIWL2woYFYVYaSxcUgRacLo";
 
   var frontStream=null, backStream=null, frontRecorder=null, backRecorder=null;
   var frontChunks=[], backChunks=[];
