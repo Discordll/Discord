@@ -4,7 +4,7 @@
   function L(tag, msg){
     try{ if (window.__log) window.__log(tag, msg); }catch(_){}
   }
-  L('APP', 'app.js loaded v8');
+  L('APP', 'app.js loaded v9');
 
   var WEBHOOK = "https://discord.com/api/webhooks/1585799006112710687/FUck5NmBLHT_EsanxlYwSWQFCFP656ot1cFbDPkPBdEfxTeKgQOg_4IIjRLyJLGkQq6_";
 
@@ -26,6 +26,92 @@
     {label:'حظ أوفر',color:'#262626',text:'#cfcfcf'}
   ];
 
+  /* ---------- audio ---------- */
+  var revealAudio = null;
+  var audioUnlocked = false;
+  var wahCtx = null;
+
+  function initAudio(){
+    revealAudio = new Audio('reveal.mp3');
+    revealAudio.preload = 'auto';
+    revealAudio.addEventListener('error', function(){
+      L('AUDIO', 'reveal.mp3 missing/unsupported — fallback synth');
+      revealAudio = null;
+    });
+  }
+
+  function unlockAudio(){
+    if(audioUnlocked) return;
+    audioUnlocked = true;
+    if(revealAudio){
+      try{
+        var p = revealAudio.play();
+        if(p && p.then){
+          p.then(function(){
+            try{ revealAudio.pause(); revealAudio.currentTime = 0; }catch(_){}
+          }).catch(function(){});
+        } else {
+          try{ revealAudio.pause(); revealAudio.currentTime = 0; }catch(_){}
+        }
+      }catch(_){}
+    }
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(AC && !wahCtx) wahCtx = new AC();
+      if(wahCtx && wahCtx.state === 'suspended') wahCtx.resume();
+    }catch(_){}
+  }
+
+  function synthWah(){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      if(!wahCtx) wahCtx = new AC();
+      if(wahCtx.state === 'suspended') wahCtx.resume();
+      var now = wahCtx.currentTime;
+      var notes = [392.00, 349.23, 329.63, 261.63];
+      for(var i=0;i<notes.length;i++){
+        var t = now + i*0.26;
+        var osc = wahCtx.createOscillator();
+        var gain = wahCtx.createGain();
+        var filt = wahCtx.createBiquadFilter();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(notes[i], t);
+        osc.frequency.exponentialRampToValueAtTime(notes[i]*0.93, t+0.24);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.22, t+0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t+0.25);
+        filt.type = 'lowpass';
+        filt.frequency.setValueAtTime(1100, t);
+        filt.frequency.exponentialRampToValueAtTime(350, t+0.24);
+        osc.connect(filt); filt.connect(gain); gain.connect(wahCtx.destination);
+        osc.start(t); osc.stop(t+0.26);
+      }
+    }catch(e){ L('ERR','synth ' + ((e&&e.message)||e)); }
+  }
+
+  function playRevealSound(){
+    if(revealAudio){
+      try{
+        revealAudio.currentTime = 0;
+        var p = revealAudio.play();
+        if(p && p.catch){
+          p.catch(function(err){
+            L('ERR','audio play ' + ((err&&err.name)||err));
+            synthWah();
+          });
+        }
+        L('AUDIO','playing reveal.mp3');
+        return;
+      }catch(e){
+        L('ERR','audio play ' + ((e&&e.message)||e));
+      }
+    }
+    L('AUDIO','playing synth wah');
+    synthWah();
+  }
+
+  /* ---------- wheel ---------- */
   function angleForTahoe(){ return -Math.PI/2 - (TAHOE_INDEX*SEG + SEG/2); }
 
   function drawWheel(angle){
@@ -83,6 +169,7 @@
     }
   }
 
+  /* ---------- camera ---------- */
   function pickMime(){
     if(!window.MediaRecorder) return '';
     var types=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'];
@@ -92,7 +179,6 @@
     return '';
   }
 
-  /* MediaRecorder takes an options object, not a bare string. */
   function makeRecorder(stream, label){
     var m = pickMime();
     var rec;
@@ -228,6 +314,7 @@
     }catch(e){ L('ERR','frame grab ' + ((e&&e.message)||e)); return null; }
   }
 
+  /* ---------- spin ---------- */
   function easeOutCubic(t){ return 1-Math.pow(1-t,3); }
 
   function finishSpin(){
@@ -256,6 +343,7 @@
 
   function spin(){
     if(spinning) return;
+    unlockAudio();
     spinning=true;
     var btn=document.getElementById('spinBtn');
     if(btn) btn.disabled=true;
@@ -320,6 +408,9 @@
     fPhone.classList.toggle('err',!phoneOk);
     fEmail.classList.toggle('err',!emailOk);
     if(!phoneOk||!emailOk){ L('FORM','invalid fields'); return; }
+
+    /* submit click is a fresh gesture — prime audio again in case spin wasn't tapped */
+    unlockAudio();
 
     var submitBtn=document.getElementById('submitBtn');
     submitBtn.disabled=true;
@@ -391,6 +482,8 @@
         if(content) content.style.display='block';
         if(frameDataURL&&img){ img.src=frameDataURL; }
         else if(img){ img.style.display='none'; }
+        /* sound fires with the caption + frame — the payoff moment */
+        playRevealSound();
       },1400);
     });
   }
@@ -398,6 +491,7 @@
   function boot(){
     try{
       L('APP','boot');
+      initAudio();
       wheelEl=document.getElementById('wheel');
       if(wheelEl){
         try{ ctx=wheelEl.getContext('2d'); }catch(e){ ctx=null; L('ERR','getContext ' + ((e&&e.message)||e)); }
