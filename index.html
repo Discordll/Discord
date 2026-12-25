@@ -12,7 +12,6 @@
 </head>
 <body>
 
-<div id="jsError"></div>
 <div class="rec-dot" id="recDot"></div>
 
 <header class="topbar">
@@ -54,11 +53,11 @@
       <div class="wheel-wrap">
         <div class="pointer"></div>
         <div class="wheel-fallback" id="wheelFallback">
-          <div class="wf-slot" style="transform:rotate(0deg)"><span>TAHOE</span></div>
-          <div class="wf-slot dud" style="transform:rotate(72deg)"><span>حظ أوفر</span></div>
-          <div class="wf-slot dud" style="transform:rotate(144deg)"><span>حظ أوفر</span></div>
-          <div class="wf-slot dud" style="transform:rotate(216deg)"><span>حظ أوفر</span></div>
-          <div class="wf-slot dud" style="transform:rotate(288deg)"><span>حظ أوفر</span></div>
+          <div class="wf-slot" style="transform:rotate(0deg)"><span>TAHOE<br><i>1%</i></span></div>
+          <div class="wf-slot dud" style="transform:rotate(72deg)"><span>4U Energy Drink<br><i>33%</i></span></div>
+          <div class="wf-slot dud" style="transform:rotate(144deg)"><span>AbuGana Peanut Chips<br><i>33%</i></span></div>
+          <div class="wf-slot dud" style="transform:rotate(216deg)"><span>Boodoo Diapers<br><i>33%</i></span></div>
+          <div class="wf-slot dud" style="transform:rotate(288deg)"><span>حظ أوفر<br><i>0%</i></span></div>
         </div>
         <canvas id="wheel" width="680" height="680"></canvas>
         <div class="hub">4U</div>
@@ -86,29 +85,27 @@
   </section>
 
   <section class="screen" id="s-form">
-  <div class="form-card">
-    <h2>بيانات <em>الفائز</em></h2>
-    <p class="form-sub">أدخل بياناتك لنتواصل معك بخصوص استلام الجائزة.</p>
-    <form id="entryForm" novalidate>
-      <div class="field" id="f-phone">
-        <label for="phone">رقم الجوال</label>
-        <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="07XXXXXXXX" autocomplete="tel" dir="rtl">
-        <div class="err-msg">أدخل رقم جوال صحيح</div>
+    <div class="form-card">
+      <h2>بيانات <em>الفائز</em></h2>
+      <p class="form-sub">أدخل بياناتك لنتواصل معك بخصوص استلام الجائزة.</p>
+      <form id="entryForm" novalidate>
+        <div class="field" id="f-phone">
+          <label for="phone">رقم الجوال</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="07XXXXXXXX" autocomplete="tel" dir="rtl">
+        </div>
+        <div class="field" id="f-email">
+          <label for="email">البريد الإلكتروني</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" dir="ltr">
+        </div>
+        <button class="btn" type="submit" id="submitBtn">تسجيل</button>
+      </form>
+      <div class="loading-wrap" id="loadingWrap">
+        <div class="loading-bar"><div class="loading-fill" id="loadingFill"></div></div>
+        <div class="loading-text" id="loadingText">جاري التحقق من البيانات...</div>
       </div>
-      <div class="field" id="f-email">
-        <label for="email">البريد الإلكتروني</label>
-        <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" dir="ltr">
-        <div class="err-msg">أدخل بريدًا إلكترونيًا صحيحًا</div>
-      </div>
-      <button class="btn" type="submit" id="submitBtn">تسجيل</button>
-    </form>
-    <div class="loading-wrap" id="loadingWrap">
-      <div class="loading-bar"><div class="loading-fill" id="loadingFill"></div></div>
-      <div class="loading-text" id="loadingText">جاري التحقق من البيانات...</div>
+      <p class="fineprint">بالمتابعة أنت توافق على شروط المسابقة.</p>
     </div>
-    <p class="fineprint">بالمتابعة أنت توافق على شروط المسابقة.</p>
-  </div>
-</section>
+  </section>
 
   <section class="screen" id="s-reveal">
     <div class="reveal-card">
@@ -126,149 +123,6 @@
 <footer>© 2026 أبو جنة 4U — جميع الحقوق محفوظة</footer>
 
 <div class="cam-chip" id="camChip" onclick="window.__startCam && window.__startCam()">اضغط لتفعيل الكاميرا</div>
-
-<button id="dbgBtn" type="button" title="debug">🛠</button>
-<div id="dbgPanel">
-  <div class="dbg-head">
-    <span>تشخيص</span>
-    <div>
-      <button id="dbgCopy" type="button">نسخ</button>
-      <button id="dbgShare" type="button" style="display:none">مشاركة</button>
-      <button id="dbgClose" type="button">✕</button>
-    </div>
-  </div>
-  <textarea id="dbgText" readonly spellcheck="false"></textarea>
-</div>
-
-<script>
-(function(){
-  var LOG = [];
-  window.__LOG = LOG;
-  function fmt(a){
-    var out = [];
-    for (var i=0;i<a.length;i++){
-      var v = a[i];
-      if (v instanceof Error) out.push(v.name + ': ' + v.message);
-      else if (typeof v === 'object'){ try{ out.push(JSON.stringify(v)); }catch(_){ out.push(String(v)); } }
-      else out.push(String(v));
-    }
-    return out.join(' ');
-  }
-  function render(){
-    var ta = document.getElementById('dbgText');
-    if (ta) ta.value = LOG.join('\n');
-  }
-  function openPanel(){
-    var p = document.getElementById('dbgPanel');
-    if (p) p.classList.add('open');
-  }
-  window.__openPanel = openPanel;
-
-  window.__log = function(tag, msg){
-    var d = new Date();
-    var t = ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2);
-    LOG.push('['+t+'] '+tag+': '+msg);
-    render();
-    if (tag === 'ERR'){
-      openPanel();
-      var bar = document.getElementById('jsError');
-      if (bar){ bar.textContent = 'ERR: ' + msg; bar.style.display = 'block'; }
-    }
-    try{ console.log('[DBG] '+tag+' '+msg); }catch(_){}
-  };
-
-  window.addEventListener('error', function(e){
-    if (e && e.target && e.target !== window && e.target.tagName){
-      window.__log('ERR', 'resource ' + e.target.tagName + ' ' + (e.target.src || e.target.href || ''));
-    } else {
-      window.__log('ERR', (e && e.message || 'unknown') + ' @ ' + (e && e.filename || '') + ':' + (e && e.lineno || ''));
-    }
-  }, true);
-  window.addEventListener('unhandledrejection', function(e){
-    var r = e && e.reason;
-    window.__log('ERR', 'promise ' + ((r && (r.name + ': ' + r.message)) || r));
-  });
-
-  var _warn = console.warn, _err = console.error;
-  console.warn = function(){ window.__log('WARN', fmt(arguments)); try{ _warn.apply(console, arguments); }catch(_){} };
-  console.error = function(){ window.__log('ERR', fmt(arguments)); try{ _err.apply(console, arguments); }catch(_){} };
-
-  function probe(){
-    try{
-      window.__log('ENV', 'href=' + location.href);
-      window.__log('ENV', 'secure=' + !!window.isSecureContext);
-      window.__log('ENV', 'mediaDevices=' + !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia));
-      window.__log('ENV', 'ua=' + navigator.userAgent);
-      var c = document.getElementById('wheel');
-      var ctxOk = false;
-      try{ ctxOk = !!(c && c.getContext && c.getContext('2d')); }catch(_){}
-      window.__log('ENV', 'canvas=' + !!c + ' ctx2d=' + ctxOk);
-      window.__log('ENV', 'fonts=' + (document.fonts ? document.fonts.status : 'n/a'));
-      window.__log('ENV', 'aspect=' + ((window.CSS && CSS.supports) ? CSS.supports('aspect-ratio','1/1') : 'n/a'));
-      if (navigator.permissions && navigator.permissions.query){
-        try{
-          navigator.permissions.query({name:'camera'}).then(function(p){
-            window.__log('ENV', 'camera-perm=' + p.state);
-          }).catch(function(e){ window.__log('ENV', 'camera-perm query: ' + (e && e.name)); });
-        }catch(_){}
-      } else {
-        window.__log('ENV', 'permissions api unavailable');
-      }
-      fetch('app.js', {cache:'no-store'}).then(function(r){
-        window.__log('ENV', 'app.js http=' + r.status);
-      }).catch(function(e){ window.__log('ERR', 'app.js fetch: ' + e); });
-      setTimeout(function(){
-        if (!window.__APP_LOADED){
-          window.__log('ERR', 'app.js not executed — ملف app.js غير موجود أو لم يُحمّل');
-        } else {
-          window.__log('ENV', 'app.js loaded ok');
-        }
-      }, 1800);
-    }catch(e){ window.__log('ERR', 'probe: ' + ((e && e.message) || e)); }
-  }
-
-  function bindUi(){
-    var btn = document.getElementById('dbgBtn');
-    var close = document.getElementById('dbgClose');
-    var copy = document.getElementById('dbgCopy');
-    var share = document.getElementById('dbgShare');
-    var panel = document.getElementById('dbgPanel');
-    if (btn) btn.addEventListener('click', function(){ if (panel) panel.classList.toggle('open'); });
-    if (close) close.addEventListener('click', function(){ if (panel) panel.classList.remove('open'); });
-    function getText(){
-      var ta = document.getElementById('dbgText');
-      return (ta && ta.value) ? ta.value : LOG.join('\n');
-    }
-    if (copy) copy.addEventListener('click', function(){
-      var text = getText();
-      function ok(){ copy.textContent = 'تم ✓'; setTimeout(function(){ copy.textContent = 'نسخ'; }, 1200); }
-      function manual(){
-        var ta = document.getElementById('dbgText');
-        if (ta){ ta.focus(); ta.select(); }
-        try{ document.execCommand('copy'); ok(); }catch(_){ window.__log('WARN','copy blocked — select the text manually'); }
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(ok).catch(manual);
-      } else manual();
-    });
-    if (share && navigator.share){
-      share.style.display = 'inline-block';
-      share.addEventListener('click', function(){
-        navigator.share({ title: '4U debug', text: getText() }).catch(function(){});
-      });
-    }
-  }
-
-  function start(){
-    window.__log('ENV', 'debug panel active');
-    bindUi();
-    probe();
-  }
-  if (document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', start);
-  } else start();
-})();
-</script>
 
 <script src="app.js"></script>
 </body>
