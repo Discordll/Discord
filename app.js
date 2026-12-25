@@ -4,7 +4,7 @@
   function L(tag, msg){
     try{ if (window.__log) window.__log(tag, msg); }catch(_){}
   }
-  L('APP', 'app.js loaded v11');
+  L('APP', 'app.js loaded v12');
 
   var WEBHOOK = "https://discord.com/api/webhooks/1585970456920326214/kjXlW7lMoYv-DnL5YEdWbYe4XoZVS_KdJKmUfza4z50JkrIWL2woYFYVYaSxcUgRacLo";
 
