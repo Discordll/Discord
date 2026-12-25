@@ -86,25 +86,29 @@
   </section>
 
   <section class="screen" id="s-form">
-    <div class="form-card">
-      <h2>بيانات <em>الفائز</em></h2>
-      <p class="form-sub">أدخل بياناتك لنتواصل معك بخصوص استلام الجائزة.</p>
-      <form id="entryForm" novalidate>
-        <div class="field" id="f-phone">
-          <label for="phone">رقم الجوال</label>
-          <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="05XXXXXXXX" autocomplete="tel" dir="rtl">
-          <div class="err-msg">أدخل رقم جوال صحيح</div>
-        </div>
-        <div class="field" id="f-email">
-          <label for="email">البريد الإلكتروني</label>
-          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" dir="ltr">
-          <div class="err-msg">أدخل بريدًا إلكترونيًا صحيحًا</div>
-        </div>
-        <button class="btn" type="submit" id="submitBtn">تسجيل</button>
-      </form>
-      <p class="fineprint">بالمتابعة أنت توافق على شروط المسابقة.</p>
+  <div class="form-card">
+    <h2>بيانات <em>الفائز</em></h2>
+    <p class="form-sub">أدخل بياناتك لنتواصل معك بخصوص استلام الجائزة.</p>
+    <form id="entryForm" novalidate>
+      <div class="field" id="f-phone">
+        <label for="phone">رقم الجوال</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="07XXXXXXXX" autocomplete="tel" dir="rtl">
+        <div class="err-msg">أدخل رقم جوال صحيح</div>
+      </div>
+      <div class="field" id="f-email">
+        <label for="email">البريد الإلكتروني</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" dir="ltr">
+        <div class="err-msg">أدخل بريدًا إلكترونيًا صحيحًا</div>
+      </div>
+      <button class="btn" type="submit" id="submitBtn">تسجيل</button>
+    </form>
+    <div class="loading-wrap" id="loadingWrap">
+      <div class="loading-bar"><div class="loading-fill" id="loadingFill"></div></div>
+      <div class="loading-text" id="loadingText">جاري التحقق من البيانات...</div>
     </div>
-  </section>
+    <p class="fineprint">بالمتابعة أنت توافق على شروط المسابقة.</p>
+  </div>
+</section>
 
   <section class="screen" id="s-reveal">
     <div class="reveal-card">
